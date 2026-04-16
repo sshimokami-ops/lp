@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply font-sans text-wab-charcoal bg-wab-offwhite;
+  }
+
+  h1, h2, h3, h4, h5 {
+    @apply font-serif;
+  }
+}
+
+@layer components {
+  /* Buttons */
+  .btn-primary {
+    @apply inline-block px-8 py-4 bg-wab-gold text-white font-sans text-xs font-medium tracking-ultra uppercase transition-all duration-300 hover:bg-wab-gold-light;
+  }
+
+  .btn-primary-dark {
+    @apply inline-block px-8 py-4 bg-wab-gold text-wab-navy-dark font-sans text-xs font-medium tracking-ultra uppercase transition-all duration-300 hover:bg-wab-gold-light;
+  }
+
+  .btn-outline-white {
+    @apply inline-block px-8 py-4 border border-white text-white font-sans text-xs font-medium tracking-ultra uppercase transition-all duration-300 hover:bg-white hover:text-wab-navy;
+  }
+
+  .btn-outline-gold {
+    @apply inline-block px-8 py-4 border border-wab-gold text-wab-gold font-sans text-xs font-medium tracking-ultra uppercase transition-all duration-300 hover:bg-wab-gold hover:text-white;
+  }
+
+  /* Typography helpers */
+  .eyebrow {
+    @apply font-sans text-xs font-medium tracking-ultra uppercase text-wab-gold;
+  }
+
+  .eyebrow-light {
+    @apply font-sans text-xs font-medium tracking-ultra uppercase text-wab-gold-pale;
+  }
+
+  .hero-title {
+    @apply font-serif font-light leading-none;
+  }
+
+  .section-title {
+    @apply font-serif font-light leading-tight;
+  }
+
+  /* Divider */
+  .gold-rule {
+    @apply block w-10 h-px bg-wab-gold;
+  }
+
+  /* Card shadow */
+  .card-shadow {
+    @apply shadow-[0_4px_24px_rgba(0,0,0,0.08)];
+  }
+
+  .card-shadow-hover {
+    @apply transition-shadow duration-300 hover:shadow-[0_8px_40px_rgba(0,0,0,0.14)];
+  }
+}
+
+/* Scroll reveal: elements start hidden, become visible once class is added */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
